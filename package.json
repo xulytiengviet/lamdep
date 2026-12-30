@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@litertjs/core": "^2.6.0",
+    "onnxruntime-web": "^1.22.0"
+  }
+}

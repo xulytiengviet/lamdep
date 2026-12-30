@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "lamdep • AI Clean",
+  "version": "1.0.0",
+  "description": "Xóa bóng và làm trắng nền ảnh tài liệu ngay trên máy với illum-deshadow.",
+  "action": { "default_title": "Mở lamdep" },
+  "background": { "service_worker": "open.js" },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src 'self'"
+  }
+}

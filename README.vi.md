@@ -1,3 +1,7 @@
+# lamdep · AI Clean
+
+[Tiện ích xóa bóng tài liệu · Cài đặt và đóng gói](LAMDEP.md) · TFLite FP16 / ONNX FP32 · C++ WebAssembly
+
 # illum-deshadow
 
 [English](README.md) · Tiếng Việt · [日本語](README.ja.md)
