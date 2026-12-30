@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>lamdep – Xóa bóng ảnh tài liệu với AI Clean</title>
+    <meta
+      name="description"
+      content="Dùng AI Clean để khử bóng, làm trắng nền và lưu tài liệu thành PNG ngay trên trình duyệt. Tải tiện ích lamdep cho Chrome và Edge."
+    />
+    <link rel="icon" href="web/icon.svg" />
+    <link rel="stylesheet" href="web/font.css" />
+    <link rel="stylesheet" href="web/site.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <a class="brand" href="./"
+          ><img src="web/icon.svg" width="41" alt="" />lamdep</a
+        >
+        <a class="jump" href="#cong-nghe">Công nghệ</a
+        ><a class="jump" href="#cai-dat">Cài đặt</a
+        ><a class="jump" href="#hoi-dap">Hỏi đáp</a>
+        <a class="git" href="https://github.com/xulytiengviet/lamdep"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="hero wrap">
+        <div class="intro">
+          <div class="tag"><span>✦</span> AI CLEAN　/　01</div>
+          <h1>Xóa bóng trên<br /><em>ảnh tài liệu.</em></h1>
+          <p>
+            Chỉnh sáng vùng bị che bóng và làm trắng nền giấy ngay trong trình
+            duyệt. Kéo thanh so sánh để xem từng nét chữ trước khi lưu.
+          </p>
+          <div class="actions">
+            <a class="button" href="studio/">Mở AI Clean <span>→</span></a
+            ><a class="button secondary" href="#cai-dat"
+              >Tải tiện ích <span>↓</span></a
+            >
+          </div>
+          <div class="privacy">
+            <svg
+              width="18"
+              height="19"
+              viewBox="0 0 20 22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <path d="M10 1 2 4v6q0 6 8 10 8-4 8-10V4Z" />
+              <path d="m6 10 3 3 5-6" /></svg
+            >Ảnh được xử lý ngay trên thiết bị của bạn.
+          </div>
+        </div>
+        <figure>
+          <div class="scene">
+            <div id="frame">
+              <img
+                id="original"
+                src="samples/hard_input.jpg"
+                alt="Hóa đơn mẫu có bóng tối che phần dưới"
+              />
+              <img
+                id="result"
+                src="web/hard.webp"
+                alt="Hóa đơn sau khi khử bóng bằng AI Clean"
+              />
+              <div id="divider"><span>↔</span></div>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value="42"
+                id="slider"
+                aria-label="Tỷ lệ hiển thị ảnh gốc"
+              />
+            </div>
+            <b>Ảnh gốc</b><b>✦ AI Clean</b>
+          </div>
+          <figcaption>
+            <span>Kéo để so sánh</span>
+            <div>
+              <button aria-pressed="true" data-photo="hard">Bóng gắt</button
+              ><button aria-pressed="false" data-photo="soft">Bóng mềm</button>
+            </div>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="tech" id="cong-nghe">
+        <div class="wrap">
+          <div class="tag">ILLUM-DESHADOW</div>
+          <h2>AI Clean xử lý ảnh thế nào?</h2>
+          <div class="steps">
+            <article>
+              <strong>01</strong>
+              <h3>Đo sáng bằng AI</h3>
+              <p>
+                Mạng U-Net với khoảng 4,25 triệu tham số ước tính ánh sáng trên
+                từng vùng giấy ở độ phân giải 256 × 256.
+              </p>
+            </article>
+            <article>
+              <strong>02</strong>
+              <h3>Khử bóng bằng C++</h3>
+              <p>
+                Bộ lọc lấy độ sáng ở phân vị 98 làm chuẩn để hạn chế ảnh hưởng
+                của điểm lóa, sau đó bù sáng từng kênh màu.
+              </p>
+            </article>
+            <article>
+              <strong>03</strong>
+              <h3>Làm trắng nền</h3>
+              <p>
+                WebAssembly nâng sáng các vùng gần màu giấy. Bạn có thể giảm mức
+                làm trắng để giữ mực nhạt và con dấu.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="cai-dat" class="wrap block">
+        <div class="tag">CHROME　/　EDGE</div>
+        <h2>Cài lamdep để dùng ngoại tuyến</h2>
+        <div class="downloads">
+          <a href="lamdep-lite.zip" download
+            ><strong>↓　Tải bản Lite</strong>
+            <p>TFLite FP16 · 11,1 MB</p></a
+          >
+          <button id="full">
+            <strong>↓　Tải bản đầy đủ</strong>
+            <p>TFLite FP16 và ONNX FP32 · 29,8 MB</p>
+          </button>
+        </div>
+        <ol>
+          <li>Giải nén tệp ZIP vào thư mục bạn muốn giữ lại trên máy.</li>
+          <li>
+            Mở <code>chrome://extensions</code> hoặc
+            <code>edge://extensions</code> rồi bật
+            <b>Chế độ dành cho nhà phát triển</b>.
+          </li>
+          <li>
+            Chọn <b>Tải tiện ích đã giải nén</b> và mở thư mục chứa
+            <code>manifest.json</code>.
+          </li>
+          <li>Nhấn biểu tượng lamdep, chọn ảnh, chỉnh bộ lọc và lưu PNG.</li>
+        </ol>
+      </section>
+      <section class="wrap block" id="hoi-dap">
+        <h2>Câu hỏi thường gặp</h2>
+        <details>
+          <summary>Ảnh có được gửi lên máy chủ không?</summary>
+          <p>
+            Không. Bản web tải mô hình FP16 và bộ xử lý khi bạn mở ảnh đầu tiên.
+            Ảnh và kết quả đều ở trong trình duyệt. Hai bản tiện ích đã có sẵn
+            mô hình để dùng ngoại tuyến.
+          </p>
+        </details>
+        <details>
+          <summary>Dùng trên điện thoại được không?</summary>
+          <p>
+            Hãy mở <a href="studio/">AI Clean trên web</a> bằng trình duyệt hỗ
+            trợ WebAssembly SIMD. Tốc độ tùy thiết bị. Hướng dẫn cài tiện ích ở
+            trên dành cho máy tính.
+          </p>
+        </details>
+        <details>
+          <summary>Ảnh nào cho kết quả tốt nhất?</summary>
+          <p>
+            Chọn JPG, PNG hoặc WebP tối đa 30 MB, cắt sát mép tờ giấy. Ảnh lớn
+            sẽ được thu về tối đa 8 triệu điểm ảnh và cạnh dài 4.096 px. Bóng
+            gắt có thể còn viền mờ. Kiểm tra chữ nhỏ và giữ lại bản gốc.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        lamdep · Long Ngo　 /　
+        <a href="https://github.com/nccong85/illum-deshadow"
+          >illum-deshadow by Nguyen Chi Cong</a
+        >　 /　
+        <a
+          href="https://github.com/xulytiengviet/lamdep/blob/main/models/LICENSE"
+          >CC BY-SA 4.0</a
+        >
+        (trọng số)　 /　
+        <a href="https://github.com/xulytiengviet/lamdep/blob/main/LICENSE"
+          >Apache-2.0</a
+        >
+        (mã nguồn)
+      </div>
+    </footer>
+    <script src="web/site.js"></script>
+  </body>
+</html>

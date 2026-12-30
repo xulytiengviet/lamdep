@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>lamdep · AI Clean</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <a href="../" style="text-decoration: none; color: inherit"
+      ><strong><i>✦</i> lamdep</strong></a
+    ><span>●　Xử lý trên thiết bị</span>
+  </header>
+  <main>
+    <section id="stage">
+      <div id="empty">
+        <div class="page">✦</div>
+        <h1>Xóa bóng trên tài liệu</h1>
+        <p>Kéo ảnh vào đây hoặc dán bằng Ctrl + V</p>
+        <button id="choose">＋　Chọn ảnh</button>
+        <p>JPG, PNG, WebP · Tối đa 30 MB</p>
+      </div>
+      <div id="view" hidden>
+        <canvas id="before"></canvas><canvas id="after"></canvas> <b>Gốc</b
+        ><b>AI Clean</b>
+        <div id="line"></div>
+        <input
+          type="range"
+          aria-label="So sánh ảnh gốc và kết quả"
+          id="split"
+          value="50"
+        />
+      </div>
+    </section>
+    <aside>
+      <small>ILLUM-DESHADOW</small>
+      <h2>AI Clean</h2>
+      <label for="mode">Mô hình đo sáng</label>
+      <select id="mode">
+        <option value="fp16">TFLite · FP16</option>
+      </select>
+      <label for="power">Khử bóng <output id="p"></output></label>
+      <input type="range" id="power" value="100" />
+      <label for="white">Làm trắng nền <output id="w"></output></label>
+      <input type="range" id="white" value="75" />
+      <button id="reset">Đặt lại thông số</button>
+      <hr />
+      <div role="status" id="status">
+        Lần đầu mở ảnh sẽ tải mô hình và bộ xử lý. Nên cắt sát mép giấy.
+      </div>
+      <button id="save" disabled>Lưu ảnh PNG ↓</button>
+      <button id="change">Chọn ảnh khác</button>
+      <input
+        hidden
+        id="file"
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+      />
+    </aside>
+  </main>
+  <footer>
+    <a
+      href="https://github.com/nccong85/illum-deshadow"
+      target="_blank"
+      rel="noopener"
+      >illum-deshadow by Nguyen Chi Cong</a
+    >
+    · Trọng số CC BY-SA 4.0 · LiteRT.js (Apache-2.0) · ONNX Runtime (MIT)
+  </footer>
+  <script type="module" src="app.js"></script>
+</html>
